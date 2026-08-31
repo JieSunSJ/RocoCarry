@@ -1,0 +1,40 @@
+server:
+  port: 8080
+
+spring:
+  profiles:
+    active: dev
+  main:
+    allow-circular-references: true
+  datasource:
+    druid:
+      driver-class-name: ${rococarry.datasource.driver-class-name}
+      url: jdbc:mysql://${rococarry.datasource.host}:${rococarry.datasource.port}/${rococarry.datasource.database}?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&zeroDateTimeBehavior=convertToNull&useSSL=false&allowPublicKeyRetrieval=true
+      username: ${rococarry.datasource.username}
+      password: ${rococarry.datasource.password}
+
+mybatis:
+  #mapper????
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: cn.hytc.rococarrypojo.entity
+  configuration:
+    #??????
+    map-underscore-to-camel-case: true
+
+logging:
+  level:
+    cn:
+      hytc:
+        rococarryservice:
+          mapper: debug
+          service: info
+          controller: info
+
+rococarry:
+  jwt:
+    # ??jwt??????????
+    admin-secret-key: RocoCarry
+    # ??jwt????
+    admin-ttl: 7200000
+    # ?????????????
+    admin-token-name: token
