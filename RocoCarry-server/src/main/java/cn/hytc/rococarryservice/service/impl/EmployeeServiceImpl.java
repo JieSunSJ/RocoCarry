@@ -93,5 +93,12 @@ public class EmployeeServiceImpl implements EmployeeService {
         //封装分页结果
         return new PageResult(page.getTotal(), page.getResult());
     }
+    public void statusOrStop(Long id, Integer status) {
+        Employee employee = Employee.builder()
+                .id(id)
+                .status(status)
+                .build();
+        employeeMapper.updateStatus(employee);
+    }
 
 }

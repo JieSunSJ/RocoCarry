@@ -25,4 +25,11 @@ public interface EmployeeService {
      * 员工分页查询
      */
     PageResult pageQuery(EmployeePageQueryDTO employeePageQueryDTO);
+    /**
+     * 根据id更改员工状态
+      * @param id
+      * @param status
+     * @return
+     */
+    void statusOrStop(Long id, Integer status);
 }
