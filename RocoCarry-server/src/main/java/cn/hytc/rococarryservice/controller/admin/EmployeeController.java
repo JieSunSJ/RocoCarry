@@ -3,19 +3,18 @@ package cn.hytc.rococarryservice.controller.admin;
 
 import cn.hytc.rococarrycommon.constant.JwtClaimsConstant;
 import cn.hytc.rococarrycommon.properties.JwtProperties;
+import cn.hytc.rococarrycommon.result.PageResult;
 import cn.hytc.rococarrycommon.result.Result;
 import cn.hytc.rococarrycommon.utils.JwtUtil;
 import cn.hytc.rococarrypojo.dto.EmployeeDTO;
 import cn.hytc.rococarrypojo.dto.EmployeeLoginDTO;
+import cn.hytc.rococarrypojo.dto.EmployeePageQueryDTO;
 import cn.hytc.rococarrypojo.entity.Employee;
 import cn.hytc.rococarrypojo.vo.EmployeeLoginVO;
 import cn.hytc.rococarryservice.service.EmployeeService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -81,6 +80,15 @@ public class EmployeeController {
         System.out.println("当前线程的id"+Thread.currentThread().getId());
         employeeService.save(employeeDTO);
         return Result.success();
+    }
+    /**
+     * 分页查询打手
+     **/
+    @GetMapping("/page")
+    public Result page( EmployeePageQueryDTO employeePageQueryDTO) {
+        log.info("分页查询打手：{}", employeePageQueryDTO);
+        PageResult pageResult = employeeService.pageQuery(employeePageQueryDTO);
+        return Result.success(pageResult);
     }
 
 }

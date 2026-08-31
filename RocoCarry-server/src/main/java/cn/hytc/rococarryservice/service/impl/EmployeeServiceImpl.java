@@ -7,11 +7,16 @@ import cn.hytc.rococarrycommon.context.BaseContext;
 import cn.hytc.rococarrycommon.exception.AccountLockedException;
 import cn.hytc.rococarrycommon.exception.AccountNotFoundException;
 import cn.hytc.rococarrycommon.exception.PasswordErrorException;
+import cn.hytc.rococarrycommon.result.PageResult;
+import cn.hytc.rococarrycommon.result.Result;
 import cn.hytc.rococarrypojo.dto.EmployeeDTO;
 import cn.hytc.rococarrypojo.dto.EmployeeLoginDTO;
+import cn.hytc.rococarrypojo.dto.EmployeePageQueryDTO;
 import cn.hytc.rococarrypojo.entity.Employee;
 import cn.hytc.rococarryservice.mapper.EmployeeMapper;
 import cn.hytc.rococarryservice.service.EmployeeService;
+import com.github.pagehelper.Page;
+import com.github.pagehelper.PageHelper;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -73,11 +78,20 @@ public class EmployeeServiceImpl implements EmployeeService {
         Employee.setStatus(StatusConstant.ENABLE);
         Employee.setCreateUser(BaseContext.getCurrentId());
         Employee.setUpdateUser(BaseContext.getCurrentId());
+        BaseContext.removeCurrentId();
         Employee.setUpdateTime(LocalDateTime.now());
         //将明文密码进行MD5加密处理
         Employee.setPassword(DigestUtils.md5DigestAsHex(PasswordConstant.DEFAULT_PASSWORD.getBytes()));
         employeeMapper.insert(Employee);
 
+    }
+    public PageResult pageQuery(EmployeePageQueryDTO employeePageQueryDTO) {
+        //开启分页查询
+        PageHelper.startPage(employeePageQueryDTO.getPage(), employeePageQueryDTO.getPageSize());
+        //执行分页查询
+        Page<Employee> page = employeeMapper.pageQuery();
+        //封装分页结果
+        return new PageResult(page.getTotal(), page.getResult());
     }
 
 }

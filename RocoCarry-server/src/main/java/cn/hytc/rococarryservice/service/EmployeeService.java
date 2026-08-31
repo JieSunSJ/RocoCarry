@@ -1,8 +1,13 @@
 package cn.hytc.rococarryservice.service;
 
+import cn.hytc.rococarrycommon.result.PageResult;
+import cn.hytc.rococarrycommon.result.Result;
 import cn.hytc.rococarrypojo.dto.EmployeeDTO;
 import cn.hytc.rococarrypojo.dto.EmployeeLoginDTO;
+import cn.hytc.rococarrypojo.dto.EmployeePageQueryDTO;
 import cn.hytc.rococarrypojo.entity.Employee;
+
+import java.util.List;
 
 public interface EmployeeService {
 
@@ -16,4 +21,8 @@ public interface EmployeeService {
      * 新增员工
      */
     void save(EmployeeDTO employeeDTO);
+    /**
+     * 员工分页查询
+     */
+    PageResult pageQuery(EmployeePageQueryDTO employeePageQueryDTO);
 }

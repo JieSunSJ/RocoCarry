@@ -1,9 +1,12 @@
 package cn.hytc.rococarryservice.mapper;
 
 import cn.hytc.rococarrypojo.entity.Employee;
+import com.github.pagehelper.Page;
 import org.apache.ibatis.annotations.Insert;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Select;
+
+import java.util.List;
 
 @Mapper
 public interface EmployeeMapper {
@@ -22,4 +25,9 @@ public interface EmployeeMapper {
     @Insert("insert into employee (username, password, name, phone, sex, id_number, status, create_time) " +
             "values (#{username}, #{password}, #{name}, #{phone}, #{sex}, #{idNumber}, #{status}, #{createTime})")
     void insert(Employee employee);
+    /**
+     * 查询员工
+     * @return
+     */
+    Page<Employee> pageQuery();
 }
