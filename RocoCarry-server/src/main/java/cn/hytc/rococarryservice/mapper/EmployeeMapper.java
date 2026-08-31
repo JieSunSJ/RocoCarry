@@ -1,5 +1,6 @@
 package cn.hytc.rococarryservice.mapper;
 
+import cn.hytc.rococarrypojo.dto.EmployeePageQueryDTO;
 import cn.hytc.rococarrypojo.entity.Employee;
 import com.github.pagehelper.Page;
 import org.apache.ibatis.annotations.Insert;
@@ -29,5 +30,5 @@ public interface EmployeeMapper {
      * 查询员工
      * @return
      */
-    Page<Employee> pageQuery();
+    Page<Employee> pageQuery(EmployeePageQueryDTO employeePageQueryDTO);
 }

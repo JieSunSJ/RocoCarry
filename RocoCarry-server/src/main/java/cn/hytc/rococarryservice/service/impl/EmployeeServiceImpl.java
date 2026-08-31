@@ -78,8 +78,8 @@ public class EmployeeServiceImpl implements EmployeeService {
         Employee.setStatus(StatusConstant.ENABLE);
         Employee.setCreateUser(BaseContext.getCurrentId());
         Employee.setUpdateUser(BaseContext.getCurrentId());
-        BaseContext.removeCurrentId();
         Employee.setUpdateTime(LocalDateTime.now());
+        BaseContext.removeCurrentId();
         //将明文密码进行MD5加密处理
         Employee.setPassword(DigestUtils.md5DigestAsHex(PasswordConstant.DEFAULT_PASSWORD.getBytes()));
         employeeMapper.insert(Employee);
@@ -89,7 +89,7 @@ public class EmployeeServiceImpl implements EmployeeService {
         //开启分页查询
         PageHelper.startPage(employeePageQueryDTO.getPage(), employeePageQueryDTO.getPageSize());
         //执行分页查询
-        Page<Employee> page = employeeMapper.pageQuery();
+        Page<Employee> page = employeeMapper.pageQuery(employeePageQueryDTO);
         //封装分页结果
         return new PageResult(page.getTotal(), page.getResult());
     }
